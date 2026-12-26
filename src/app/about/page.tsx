@@ -1,5 +1,4 @@
-import { AboutClient } from "@/components/AboutClient/AboutClient";
-
-export default function AboutPage() {
-  return <AboutClient />;
+import { redirect } from "next/navigation";
+export default function About() {
+  redirect("/#about");
 }

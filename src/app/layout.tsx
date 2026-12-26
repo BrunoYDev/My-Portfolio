@@ -1,52 +1,15 @@
-import type { Metadata } from "next";
-import { Chakra_Petch, IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
+import "@fontsource-variable/archivo/standard.css";
+import "@fontsource/ibm-plex-mono/latin-500.css";
 import "./globals.css";
-import { LanguageProvider } from "@/i18n/LanguageContext";
-import { RetroNavbar } from "@/components/RetroNavbar/RetroNavbar";
-
-const chakraPetch = Chakra_Petch({
-  weight: ["600", "700"],
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  weight: ["400", "500", "700"],
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  weight: ["400", "500", "600"],
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-});
-
-export const metadata: Metadata = {
-  title: "Bruno R. Garcia — AI Systems Orchestrator & Game Developer",
+export const metadata = {
+  title: "Bruno Garcia — Game Developer & AI Orchestration Engineer",
   description:
-    "Retrofuturistic engineering deck of Bruno Rodrigues Garcia: AI Systems Orchestrator, Agentic Workflow Architect, and Game & Custom Engine Developer.",
+    "Jogos, engines 3D e sistemas de automação por Bruno Rodrigues Garcia.",
 };
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${chakraPetch.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable}`}
-    >
-      <body>
-        <LanguageProvider>
-          <RetroNavbar />
-          {children}
-        </LanguageProvider>
-      </body>
+    <html lang="pt-BR">
+      <body>{children}</body>
     </html>
   );
 }
