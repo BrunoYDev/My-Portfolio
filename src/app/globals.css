@@ -640,3 +640,41 @@ footer div a:last-child {
   width: 18px;
   height: 18px;
 }
+.dial {
+  position: absolute;
+  visibility: hidden;
+  translate: -50% -50%;
+  width: max(42px, 12%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  touch-action: none;
+  cursor: grab;
+}
+.dial:hover,
+.dial:focus-visible {
+  box-shadow: 0 0 0 2px var(--red);
+  transform: none;
+}
+.dial:active {
+  cursor: grabbing;
+}
+.hint {
+  flex-direction: column;
+  gap: 4px;
+  bottom: -4%;
+  text-align: center;
+}
+.hint a {
+  pointer-events: auto;
+  font-weight: bold;
+  font-size: 12px;
+  letter-spacing: 0;
+}
+@media (max-width: 900px) {
+  .hint {
+    bottom: -10%;
+  }
+  .stage {
+    margin-bottom: 30px;
+  }
+}

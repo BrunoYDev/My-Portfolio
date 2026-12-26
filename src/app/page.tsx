@@ -52,6 +52,8 @@ function Star() {
 }
 function Receiver({ lang }: { lang: Lang }) {
   const ref = useRef<HTMLCanvasElement>(null);
+  const [[channel, slide], report] = useState<[number, number]>([0, 0]);
+  const project = projects[channel];
   const [ready, setReady] = useState(false);
   useEffect(() => {
     let release: (() => void) | undefined,
@@ -61,7 +63,7 @@ function Receiver({ lang }: { lang: Lang }) {
       import("../components/receiver")
         .then(({ mount }) => {
           if (active) {
-            release = mount(canvas);
+            release = mount(canvas, report);
             setReady(true);
           }
         })
@@ -96,21 +98,27 @@ function Receiver({ lang }: { lang: Lang }) {
           aria-label={copy.tv[lang]}
           style={{ visibility: ready ? "visible" : "hidden" }}
         />
+        <button
+          className="dial"
+          aria-label={copy.channel[lang]}
+          title={copy.channel[lang]}
+        />
+        <button
+          className="dial"
+          aria-label={copy.picture[lang]}
+          title={copy.picture[lang]}
+        />
       </div>
       {ready && (
-        <span className="hint">
-          <svg
-            width="29"
-            height="16"
-            viewBox="0 0 32 16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-          >
-            <path d="M12 13C-9 11 1 3 16 3S39 11 20 13m4-4-5 4 5 2" />
-          </svg>
-          {copy.spin[lang]}
-        </span>
+        <div className="hint" aria-live="polite">
+          <a href={"#project-" + channel}>
+            CH {number(channel + 1)} · {project.title} ↘
+          </a>
+          <span>
+            ① {copy.channel[lang]} &nbsp; ② {copy.picture[lang]} {slide + 1}/
+            {project.images.length}
+          </span>
+        </div>
       )}
     </div>
   );
@@ -310,7 +318,7 @@ export default function Home() {
           <div className="stripes" />
         </div>
         {projects.map((project, i) => (
-          <article key={project.title}>
+          <article id={"project-" + i} key={project.title}>
             <div className="details">
               <div className="category">
                 <b>{number(i + 1)}</b>

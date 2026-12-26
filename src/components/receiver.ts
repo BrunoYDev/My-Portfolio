@@ -2,91 +2,12 @@ import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
-// Paint the phosphor layer separately from the curved glass.
-function signal(channel: number) {
-  const canvas = document.createElement("canvas");
-  canvas.width = 900;
-  canvas.height = 700;
-  const c = canvas.getContext("2d")!;
-  const accent = ["#ff632b", "#84e6cf", "#ffc465"][channel];
-  c.beginPath();
-  c.roundRect(0, 0, 900, 700, 125);
-  c.clip();
-  const sky = c.createLinearGradient(0, 0, 0, 700);
-  sky.addColorStop(0, "#091719");
-  sky.addColorStop(0.7, "#18434a");
-  sky.addColorStop(1, "#071315");
-  c.fillStyle = sky;
-  c.fillRect(0, 0, 900, 700);
-  let seed = 527 + channel;
-  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  for (let i = 0; i < 330; i++) {
-    const x = rand() * 900,
-      y = rand() * 510,
-      r = rand() * 2;
-    c.fillStyle = "#fff9dc";
-    c.fillRect(x, y, r, r);
-    if (i % 35 === 0) {
-      c.fillRect(x - 7, y, 16, 2);
-      c.fillRect(x, y - 9, 2, 20);
-    }
-  }
-  c.save();
-  c.translate(470, 290);
-  c.rotate(-0.32);
-  const disc = c.createLinearGradient(0, -170, 0, 170);
-  disc.addColorStop(0, "#fff2ac");
-  disc.addColorStop(0.45, accent);
-  disc.addColorStop(1, "#ae321c");
-  c.fillStyle = disc;
-  c.shadowColor = accent;
-  c.shadowBlur = 34;
-  c.beginPath();
-  c.arc(0, 0, 164, 0, 7);
-  c.fill();
-  c.shadowBlur = 0;
-  for (let i = 0; i < 8; i++) {
-    c.strokeStyle = i % 3 ? "#ffe5ad" : "#ff8e54";
-    c.lineWidth = i === 4 ? 12 : 3;
-    c.beginPath();
-    c.ellipse(0, 0, 279 + i * 10, 35 + i * 3, 0, -1, Math.PI + 1);
-    c.stroke();
-  }
-  c.restore();
-  for (let j = 0; j < 4; j++) {
-    c.beginPath();
-    c.moveTo(0, 700);
-    for (let i = 0; i <= 90; i++) {
-      const y =
-        465 +
-        j * 57 -
-        65 * Math.sin(i * 0.097 + j * 1.6) -
-        rand() * 23 -
-        32 * Math.cos(i * 0.23 + j);
-      c.lineTo(i * 10, y);
-    }
-    c.lineTo(900, 700);
-    c.fillStyle = ["#ef7440", "#913c2a", "#24363a", "#081719"][j];
-    c.fill();
-  }
-  for (let i = 0; i < 700; i += 5) {
-    c.fillStyle = "#00121940";
-    c.fillRect(0, i, 900, 2);
-  }
-  const gloss = c.createRadialGradient(440, 350, 200, 440, 350, 485);
-  gloss.addColorStop(0, "#00000000");
-  gloss.addColorStop(1, "#000c");
-  c.fillStyle = gloss;
-  c.fillRect(0, 0, 900, 700);
-  c.fillStyle = "#ffffff13";
-  c.beginPath();
-  c.ellipse(165, 65, 310, 63, -0.35, 0, 7);
-  c.fill();
-  const texture = new T.CanvasTexture(canvas);
-  texture.colorSpace = T.SRGBColorSpace;
-  return texture;
-}
-export function mount(canvas: HTMLCanvasElement) {
+import { projects } from "../app/content";
+
+export function mount(
+  canvas: HTMLCanvasElement,
+  report: (state: [number, number]) => void,
+) {
   const renderer = new T.WebGLRenderer({
     canvas,
     alpha: true,
@@ -169,8 +90,13 @@ export function mount(canvas: HTMLCanvasElement) {
   box(4.39, 2.96, 0.34, 0.17, ink, 0, 0, 1.44);
   box(3.42, 2.78, 0.42, 0.21, chrome, -0.39, 0, 1.465);
   box(3.34, 2.71, 0.57, 0.28, black, -0.39, 0, 1.44);
-  const maps = [0, 1, 2].map(signal);
-  const display = new T.MeshBasicMaterial({ map: maps[0], transparent: true });
+  const screen = document.createElement("canvas");
+  screen.width = 960;
+  screen.height = 750;
+  const ctx = screen.getContext("2d")!;
+  const texture = new T.CanvasTexture(screen);
+  texture.colorSpace = T.SRGBColorSpace;
+  const display = new T.MeshBasicMaterial({ map: texture, transparent: true });
   const glass = new T.PlaneGeometry(3.11, 2.46, 36, 28);
   const pos = glass.attributes.position;
   for (let i = 0; i < pos.count; i++) {
@@ -186,13 +112,17 @@ export function mount(canvas: HTMLCanvasElement) {
   mesh(glass, display, -0.39, 0, 1.738);
   box(0.74, 2.77, 0.11, 0.055, gray, 1.735, 0, 1.61);
   box(0.69, 2.72, 0.1, 0.05, ink, 1.735, 0, 1.627);
+  const knobs: T.Mesh[] = [];
+  const buttons = Array.from(canvas.parentElement!.querySelectorAll("button"));
+  const angles = [-0.6, 0.8];
+  const point = new T.Vector3();
   for (const y of [0.925, 0.18]) {
     wheel(0.298, 0.06, black, 1.73, y, 1.71);
     wheel(0.264, 0.15, chrome, 1.73, y, 1.79);
     wheel(0.218, 0.16, gray, 1.73, y, 1.82);
     wheel(0.189, 0.02, ink, 1.73, y, 1.901);
-    box(0.055, 0.37, 0.05, 0.016, ivory, 1.73, y, 1.925).rotation.z =
-      y > 0.5 ? -0.6 : 0.8;
+    knobs.push(box(0.055, 0.37, 0.05, 0.016, ivory, 1.73, y, 1.925));
+    knobs.at(-1)!.rotation.z = angles[knobs.length - 1];
     for (let i = 0; i < 21; i++) {
       const a = i * 0.25 - 1;
       box(
@@ -262,7 +192,17 @@ export function mount(canvas: HTMLCanvasElement) {
       "YXZ",
     );
     tv.position.y = 0.05 * Math.sin(t * 1.4);
+    knobs.forEach((k, i) => {
+      k.rotation.z += (angles[i] - k.rotation.z) * (motion.matches ? 1 : 0.22);
+    });
     renderer.render(scene, camera);
+    knobs.forEach((k, i) => {
+      point.setFromMatrixPosition(k.matrixWorld).project(camera);
+      const el = buttons[i];
+      el.style.left = (point.x + 1) * 50 + "%";
+      el.style.top = (1 - point.y) * 50 + "%";
+      el.style.visibility = Math.cos(yaw) > 0.23 ? "visible" : "hidden";
+    });
     if (visible && !motion.matches) frame = requestAnimationFrame(draw);
   }
   function refresh() {
@@ -281,11 +221,119 @@ export function mount(canvas: HTMLCanvasElement) {
     refresh();
   });
   observer.observe(canvas);
-  function tune() {
-    channel = (channel + 1) % maps.length;
-    display.map = maps[channel];
+  let slide = 0,
+    request = 0;
+  function broadcast() {
+    const token = ++request;
+    const project = projects[channel];
+    report([channel, slide]);
+    const img = new Image();
+    img.onload = () => {
+      if (token !== request) return;
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(0, 0, 960, 750, 112);
+      ctx.clip();
+      ctx.fillStyle = "#081619";
+      ctx.fillRect(0, 0, 960, 750);
+      ctx.globalAlpha = 0.32;
+      ctx.filter = "blur(28px)";
+      ctx.drawImage(img, -40, -40, 1040, 830);
+      ctx.filter = "none";
+      ctx.globalAlpha = 1;
+      const scale = Math.min(940 / img.width, 740 / img.height);
+      const w = scale * img.width,
+        h = scale * img.height;
+      ctx.drawImage(img, (960 - w) / 2, (750 - h) / 2, w, h);
+      ctx.fillStyle = "#0002";
+      for (let y = 0; y < 750; y += 5) ctx.fillRect(0, y, 960, 1);
+      ctx.fillStyle = "#061619ec";
+      ctx.fillRect(65, 23, 161, 58);
+      ctx.fillStyle = "#fff2cb";
+      ctx.font = "bold 38px monospace";
+      ctx.fillText("CH " + String(channel + 1).padStart(2, "0"), 85, 65);
+      ctx.restore();
+      texture.needsUpdate = true;
+      refresh();
+    };
+    img.src = "/projects/" + project.images[slide] + ".webp";
+  }
+  function tune(i = 0, step = 1) {
+    angles[i] -= (step * Math.PI) / 3;
+    if (i === 0) {
+      channel = (channel + step + projects.length) % projects.length;
+      slide = 0;
+      angles[1] = 0.8;
+    } else {
+      const n = projects[channel].images.length;
+      slide = (slide + n + step) % n;
+    }
+    broadcast();
     refresh();
   }
+  broadcast();
+  const handlers = new AbortController();
+  buttons.forEach((el, i) => {
+    const opts = { signal: handlers.signal };
+    let x = 0,
+      y = 0,
+      turned = false,
+      rotation = 0,
+      last = 0;
+    el.addEventListener(
+      "pointerdown",
+      (e) => {
+        el.setPointerCapture(e.pointerId);
+        const r = el.getBoundingClientRect();
+        x = r.left + r.width / 2;
+        y = r.top + r.height / 2;
+        last = Math.atan2(e.clientY - y, e.clientX - x);
+        rotation = 0;
+        turned = false;
+        const radial =
+          Math.hypot(e.clientY - y, e.clientX - x) > r.width * 0.19;
+        let px = e.clientX,
+          py = e.clientY;
+        el.onpointermove = (m) => {
+          if (!el.hasPointerCapture(m.pointerId)) return;
+          const angle = Math.atan2(m.clientY - y, m.clientX - x);
+          const delta = angle - last;
+          rotation += radial
+            ? Math.atan2(Math.sin(delta), Math.cos(delta))
+            : (m.clientX - px + py - m.clientY) / 26;
+          last = angle;
+          px = m.clientX;
+          py = m.clientY;
+          if (Math.abs(rotation) >= Math.PI / 3) {
+            turned = true;
+            tune(i, Math.sign(rotation));
+            rotation = 0;
+          }
+        };
+      },
+      opts,
+    );
+    el.addEventListener(
+      "click",
+      (e) => {
+        if (!turned || e.detail === 0) tune(i);
+        turned = false;
+      },
+      opts,
+    );
+    el.addEventListener(
+      "keydown",
+      (e) => {
+        if (
+          ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)
+        ) {
+          e.preventDefault();
+          tune(i, ["ArrowLeft", "ArrowDown"].includes(e.key) ? -1 : 1);
+        }
+      },
+      opts,
+    );
+  });
   canvas.onpointerdown = (e) => {
     drag = e.clientX;
     travel = 0;
@@ -335,7 +383,10 @@ export function mount(canvas: HTMLCanvasElement) {
         o.material.dispose();
       }
     });
-    maps.forEach((m) => m.dispose());
+    request++;
+    handlers.abort();
+    buttons.forEach((b) => (b.onpointermove = null));
+    texture.dispose();
     env.dispose();
     renderer.dispose();
   };

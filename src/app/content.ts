@@ -10,7 +10,8 @@ export const copy = {
     "Ich entwickle Spiele und 3D-Engines und koordiniere KI-Agenten, um aus Prototypen alltagstaugliche Software zu machen.",
   ),
   explore: t("Ver projetos", "View projects", "Projekte ansehen"),
-  spin: t("Arraste para girar", "Drag to rotate", "Zum Drehen ziehen"),
+  channel: t("Canal", "Channel", "Kanal"),
+  picture: t("Imagem", "Image", "Bild"),
   tv: t(
     "TV 3D. Use as setas para girar e Enter para mudar de canal.",
     "3D TV. Use arrows to rotate and Enter to change channels.",
