@@ -1,18 +1,34 @@
 import type { Metadata } from "next";
-import { VT323 } from "next/font/google";
+import { Chakra_Petch, IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-import { MatrixBackground } from "@/components/MatrixBackground/MatrixBackground";
+import { LanguageProvider } from "@/i18n/LanguageContext";
+import { RetroNavbar } from "@/components/RetroNavbar/RetroNavbar";
 
-// Configura a fonte
-const vt323 = VT323({
-  weight: '400',
+const chakraPetch = Chakra_Petch({
+  weight: ["600", "700"],
   subsets: ["latin"],
-  variable: '--font-vt323',
+  variable: "--font-display",
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  weight: ["400", "500", "700"],
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  weight: ["400", "500", "600"],
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Bruno R Garcia - Backend Developer",
-  description: "My personal portfolio.",
+  title: "Bruno R. Garcia — AI Systems Orchestrator & Game Developer",
+  description:
+    "Retrofuturistic engineering deck of Bruno Rodrigues Garcia: AI Systems Orchestrator, Agentic Workflow Architect, and Game & Custom Engine Developer.",
 };
 
 export default function RootLayout({
@@ -21,10 +37,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={vt323.className}>
-        <MatrixBackground />
-        {children}
+    <html
+      lang="en"
+      className={`${chakraPetch.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable}`}
+    >
+      <body>
+        <LanguageProvider>
+          <RetroNavbar />
+          {children}
+        </LanguageProvider>
       </body>
     </html>
   );

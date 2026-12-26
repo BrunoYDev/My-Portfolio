@@ -1,0 +1,810 @@
+.page {
+  position: relative;
+  z-index: 1;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* =========================================
+   HERO SECTION
+   ========================================= */
+.heroSection {
+  padding: 2.6rem 0 4.2rem;
+  border-bottom: 1px solid var(--hull-border);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 2.2rem;
+  align-items: center;
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  animation: crtReveal 0.6s ease both;
+}
+
+.unitStrip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.unitCode {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--phosphor-amber);
+  background: rgba(255, 179, 44, 0.1);
+  border: 1px solid rgba(255, 179, 44, 0.35);
+  padding: 0.28rem 0.65rem;
+  border-radius: 4px;
+}
+
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--crt-teal);
+  background: rgba(41, 227, 184, 0.09);
+  border: 1px solid rgba(41, 227, 184, 0.32);
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+}
+
+.liveLed {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--crt-teal);
+  animation: pulseLed 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.greeting {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  color: var(--telemetry-muted);
+  margin-top: 0.25rem;
+}
+
+.heroName {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(2.4rem, 5vw, 4.1rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: 0.04em;
+  color: var(--ceramic-bright);
+  text-shadow: 0 4px 24px rgba(255, 79, 31, 0.18);
+}
+
+.roleConsole {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.78rem 1rem;
+  background: #10141a;
+  border: 1px solid var(--hull-border-strong);
+  border-left: 4px solid var(--arc-orange);
+  border-radius: 8px;
+  box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.7);
+  min-height: 54px;
+}
+
+.rolePrefix {
+  color: var(--arc-orange);
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.roleReadout {
+  overflow: hidden;
+}
+
+.roleText {
+  display: inline-block;
+  font-family: var(--font-mono), monospace;
+  font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--phosphor-amber);
+  text-shadow: 0 0 12px var(--phosphor-amber-glow);
+  animation: crtReveal 0.35s ease both;
+}
+
+.primaryRoleSub {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--crt-teal);
+}
+
+.heroSummary {
+  font-size: 1.02rem;
+  color: #d4d9e0;
+  max-width: 58ch;
+  line-height: 1.65;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.telemetryRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.telemetryCell {
+  background: rgba(24, 29, 37, 0.82);
+  border: 1px solid var(--hull-border);
+  border-radius: 8px;
+  padding: 0.7rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.telemetryCell span {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  color: var(--telemetry-muted);
+}
+
+.telemetryCell strong {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.78rem;
+  color: var(--ceramic-bright);
+}
+
+/* 3D CRT Bay */
+.crtBay {
+  background: linear-gradient(180deg, #1b2028 0%, #13171d 100%);
+  border: 1px solid var(--hull-border-strong);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+}
+
+.crtBayHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.72rem 1rem;
+  background: #0f1318;
+  border-bottom: 1px solid var(--hull-border);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--ceramic-dim);
+}
+
+.channelBadge {
+  color: var(--crt-teal);
+  font-weight: 600;
+}
+
+.crtStage {
+  position: relative;
+  width: 100%;
+  height: 410px;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(255, 79, 31, 0.14) 0%, transparent 56%),
+    radial-gradient(circle at 55% 58%, rgba(41, 227, 184, 0.1) 0%, transparent 62%),
+    #0e1217;
+}
+
+.crtCanvas {
+  width: 100%;
+  height: 100%;
+}
+
+.canvasSkeleton {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: var(--phosphor-amber);
+}
+
+.crtControls {
+  padding: 0.85rem 1rem 1rem;
+  background: #10141a;
+  border-top: 1px solid var(--hull-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.crtHint {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: var(--telemetry-muted);
+  text-align: center;
+}
+
+.channelGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.48rem;
+}
+
+.channelBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.14rem;
+  padding: 0.52rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid var(--hull-border-strong);
+  background: linear-gradient(180deg, #242a34 0%, #191e26 100%);
+  color: var(--ceramic-dim);
+  box-shadow: 0 3px 0 #090b0f;
+  transition: all 0.14s ease;
+  text-align: left;
+}
+
+.channelBtn strong {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  color: var(--ceramic-bright);
+}
+
+.channelBtn span {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.channelBtn:hover {
+  border-color: var(--phosphor-amber);
+  transform: translateY(-1px);
+}
+
+.channelBtn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #090b0f;
+}
+
+.channelActive {
+  background: linear-gradient(180deg, var(--arc-orange-bright) 0%, var(--arc-orange) 100%);
+  border-color: #ffb296;
+  box-shadow: 0 3px 0 #8a2308, 0 0 16px var(--arc-orange-glow);
+}
+
+.channelActive strong,
+.channelActive span {
+  color: #120d0a;
+}
+
+/* =========================================
+   SHARED SECTIONS
+   ========================================= */
+.section {
+  padding: 4.5rem 0;
+  border-bottom: 1px solid var(--hull-border);
+}
+
+.sectionHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 2.2rem;
+}
+
+.sectorTag {
+  display: inline-block;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--arc-orange-bright);
+  margin-bottom: 0.45rem;
+}
+
+.sectionTitle {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  color: var(--ceramic-bright);
+}
+
+.sectionSubtitle {
+  font-size: 0.98rem;
+  color: #b7c0cb;
+  max-width: 64ch;
+  margin-top: 0.55rem;
+}
+
+/* Category Filters */
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.filterBtn {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 0.52rem 0.88rem;
+  border-radius: 6px;
+  border: 1px solid var(--hull-border-strong);
+  background: #171c23;
+  color: var(--ceramic-dim);
+  box-shadow: 0 3px 0 #090b0f;
+  transition: all 0.15s ease;
+}
+
+.filterBtn:hover {
+  border-color: var(--phosphor-amber);
+  color: var(--ceramic-bright);
+}
+
+.filterActive,
+.filterActive:hover {
+  background: var(--ceramic);
+  border-color: #fff6e6;
+  color: #13161b;
+  box-shadow: 0 3px 0 #7b705e;
+}
+
+.projectsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+/* =========================================
+   SYSTEMS / 3D ATOMIC GYROSCOPE
+   ========================================= */
+.systemsDeck {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 1.75rem;
+  align-items: stretch;
+}
+
+.gyroBay,
+.tapeBay {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #1b2028 0%, #12161c 100%);
+  border: 1px solid var(--hull-border-strong);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+
+.bayHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.72rem 1rem;
+  background: #0f1318;
+  border-bottom: 1px solid var(--hull-border);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--ceramic-dim);
+}
+
+.vectorTag {
+  color: var(--phosphor-amber);
+  font-weight: 600;
+}
+
+.gyroStage {
+  flex: 1;
+  min-height: 360px;
+  background: radial-gradient(circle at center, rgba(41, 227, 184, 0.1) 0%, #0d1015 70%);
+}
+
+.gyroCanvas,
+.tapeCanvas {
+  width: 100%;
+  height: 100%;
+}
+
+.bayHint {
+  padding: 0.65rem 1rem;
+  background: #0f1318;
+  border-top: 1px solid var(--hull-border);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  color: var(--telemetry-muted);
+  text-align: center;
+}
+
+.pillarConsole {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pillarTabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.pillarTab {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  text-align: left;
+  padding: 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--hull-border-strong);
+  background: linear-gradient(180deg, #1f252e 0%, #161a21 100%);
+  color: var(--ceramic-dim);
+  box-shadow: 0 4px 0 #090b0f;
+  transition: all 0.18s ease;
+}
+
+.pillarTab strong {
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  color: var(--ceramic-bright);
+}
+
+.pillarTab small {
+  font-size: 0.76rem;
+  color: var(--telemetry-muted);
+  line-height: 1.35;
+}
+
+.pillarTab:hover {
+  border-color: var(--phosphor-amber);
+  transform: translateY(-2px);
+}
+
+.pillarTabActive {
+  border-color: var(--arc-orange);
+  background: linear-gradient(180deg, rgba(255, 79, 31, 0.18) 0%, #191d24 100%);
+  box-shadow: 0 4px 0 #741f07, 0 0 22px rgba(255, 79, 31, 0.18);
+}
+
+.pillarCode {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--phosphor-amber);
+  letter-spacing: 0.12em;
+}
+
+.pillarDetail {
+  flex: 1;
+  background: linear-gradient(180deg, #1b2028 0%, #14181e 100%);
+  border: 1px solid var(--hull-border-strong);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.pillarDetailBody {
+  padding: 1.35rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.pillarDetailBody h3 {
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.35rem;
+  color: var(--ceramic-bright);
+}
+
+.pillarDetailBody p {
+  color: #cdd4de;
+  font-size: 0.96rem;
+}
+
+.skillGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.2rem;
+}
+
+.skillBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.78rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  background: #10141a;
+  border: 1px solid var(--hull-border-strong);
+  color: var(--ceramic);
+}
+
+.skillDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--crt-teal);
+}
+
+/* =========================================
+   DOSSIER PREVIEW
+   ========================================= */
+.dossierCard {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.78fr) minmax(0, 1.22fr);
+  gap: 2.2rem;
+  background: linear-gradient(180deg, #1d222b 0%, #14181e 100%);
+  border: 1px solid var(--hull-border-strong);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+}
+
+.dossierScanner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem;
+  background: #0f1318;
+  border: 1px solid var(--hull-border);
+  border-radius: 12px;
+}
+
+.scannerLabel {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--crt-teal);
+}
+
+.avatarFrame {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid var(--phosphor-amber);
+  box-shadow: 0 0 24px rgba(255, 179, 44, 0.22);
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.18) contrast(1.06);
+}
+
+.scannerLine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(41, 227, 184, 0.22) 50%,
+    transparent 100%
+  );
+  background-size: 100% 24px;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  width: 100%;
+}
+
+.statBox {
+  background: #171c23;
+  border: 1px solid var(--hull-border);
+  border-radius: 6px;
+  padding: 0.55rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.statBox span {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  color: var(--telemetry-muted);
+}
+
+.statBox strong {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  color: var(--ceramic-bright);
+}
+
+.dossierBody {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.95rem;
+}
+
+.dossierLead {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.9rem;
+  color: var(--phosphor-amber);
+}
+
+.dossierText {
+  font-size: 0.98rem;
+  color: #cfd6df;
+  line-height: 1.7;
+}
+
+.dossierActions {
+  margin-top: 0.45rem;
+}
+
+/* =========================================
+   CONTACT / 3D MAGNETIC TAPE DECK
+   ========================================= */
+.contactDeck {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.contactInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.availabilityBanner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  align-self: flex-start;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--crt-teal);
+  background: rgba(41, 227, 184, 0.08);
+  border: 1px solid rgba(41, 227, 184, 0.35);
+  padding: 0.5rem 0.85rem;
+  border-radius: 6px;
+}
+
+.channelsLabel {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  color: var(--telemetry-muted);
+  margin-top: 0.35rem;
+}
+
+.commsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.72rem;
+}
+
+.tapeStage {
+  height: 310px;
+  background: radial-gradient(circle at center, rgba(255, 179, 44, 0.12) 0%, #0d1015 72%);
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+.footer {
+  padding: 2rem 0 2.6rem;
+  background: #0b0e12;
+}
+
+.footerInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--telemetry-muted);
+}
+
+/* =========================================
+   RESPONSIVE BREAKPOINTS
+   ========================================= */
+@media (max-width: 1024px) {
+  .heroGrid,
+  .systemsDeck,
+  .dossierCard,
+  .contactDeck {
+    grid-template-columns: 1fr;
+  }
+
+  .projectsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .crtStage {
+    height: 360px;
+  }
+}
+
+@media (max-width: 680px) {
+  .heroSection {
+    padding: 1.8rem 0 3rem;
+  }
+
+  .section {
+    padding: 3.2rem 0;
+  }
+
+  .telemetryRow {
+    grid-template-columns: 1fr;
+  }
+
+  .channelGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pillarTabs {
+    grid-template-columns: 1fr;
+  }
+
+  .crtStage {
+    height: 300px;
+  }
+
+  .gyroStage {
+    min-height: 290px;
+  }
+
+  .tapeStage {
+    height: 250px;
+  }
+
+  .dossierCard {
+    padding: 1.25rem;
+  }
+}

@@ -1,34 +1,247 @@
-body {
-  background-color: #000;
-  color: #00FF00;
+:root {
+  /* 1950s/60s Retrofuturism — Alien Nostromo + ARC Raiders Cassette-Futurism Palette */
+  --hull-void: #0d1014;
+  --hull-dark: #14181e;
+  --hull-panel: #1b2028;
+  --hull-elevated: #232933;
+  --hull-border: rgba(235, 224, 200, 0.14);
+  --hull-border-strong: rgba(235, 224, 200, 0.28);
+
+  /* Mid-Century Ceramic & Bone Accents */
+  --ceramic: #ece2cc;
+  --ceramic-bright: #f5eedd;
+  --ceramic-dim: #b8ae99;
+  --telemetry-muted: #8b95a2;
+
+  /* Phosphor & Signal Aviation Accents */
+  --arc-orange: #ff4f1f;
+  --arc-orange-bright: #ff6e42;
+  --arc-orange-glow: rgba(255, 79, 31, 0.34);
+  --phosphor-amber: #ffb32c;
+  --phosphor-amber-glow: rgba(255, 179, 44, 0.28);
+  --crt-teal: #29e3b8;
+  --crt-teal-glow: rgba(41, 227, 184, 0.28);
+  --brass: #d4a359;
+
+  /* Geometry & Depth */
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --bevel-shadow: 0 4px 0 #090b0e, 0 12px 28px rgba(0, 0, 0, 0.45);
+  --max-width: 1240px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+  background-color: var(--hull-void);
+  color: var(--ceramic);
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--hull-void);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(255, 79, 31, 0.08), transparent 42%),
+    radial-gradient(circle at 82% 24%, rgba(41, 227, 184, 0.06), transparent 40%),
+    radial-gradient(circle at 50% 88%, rgba(255, 179, 44, 0.05), transparent 48%),
+    linear-gradient(rgba(236, 226, 204, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(236, 226, 204, 0.028) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  background-attachment: fixed;
+  color: var(--ceramic);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Subtle CRT scanline atmospheric sheen — pointer-events none, zero readability penalty */
 body::after {
-  content: ' ';
-  display: block;
+  content: "";
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+  inset: 0;
+  pointer-events: none;
+  z-index: 900;
   background: repeating-linear-gradient(
     0deg,
-    rgba(0, 0, 0, 0.2),
-    rgba(0, 0, 0, 0.2) 1px,
+    rgba(0, 0, 0, 0.06) 0px,
+    rgba(0, 0, 0, 0.06) 1px,
     transparent 1px,
-    transparent 2px
+    transparent 3px
   );
-  pointer-events: none;
-  z-index: 10;
+  opacity: 0.35;
 }
 
 a {
-  color: #00FF00;
+  color: inherit;
+  text-decoration: none;
 }
 
-a:hover {
-  background-color: #00FF00;
-  color: #000;
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--phosphor-amber);
+  outline-offset: 2px;
+}
+
+/* Shared ARC Raiders / NASA-Apollo 4-bar Aviation Stripe */
+.arc-stripe {
+  display: flex;
+  height: 5px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.arc-stripe span:nth-child(1) {
+  flex: 1.5;
+  background: var(--arc-orange);
+}
+.arc-stripe span:nth-child(2) {
+  flex: 1.2;
+  background: var(--phosphor-amber);
+}
+.arc-stripe span:nth-child(3) {
+  flex: 1;
+  background: var(--crt-teal);
+}
+.arc-stripe span:nth-child(4) {
+  flex: 0.8;
+  background: var(--ceramic);
+}
+
+/* Tactile retrofuturistic hardware buttons */
+.retro-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.82rem 1.35rem;
+  border-radius: 6px;
+  border: 1px solid var(--hull-border-strong);
+  background: linear-gradient(180deg, #272e38 0%, #1a1f27 100%);
+  color: var(--ceramic-bright);
+  box-shadow:
+    0 4px 0 #090b0f,
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition:
+    transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.14s ease,
+    border-color 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+  user-select: none;
+}
+
+.retro-btn:hover {
+  border-color: var(--phosphor-amber);
+  color: var(--phosphor-amber);
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 0 #090b0f,
+    0 0 18px var(--phosphor-amber-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.retro-btn:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 1px 0 #090b0f,
+    inset 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+.retro-btn-primary {
+  background: linear-gradient(180deg, var(--arc-orange-bright) 0%, var(--arc-orange) 100%);
+  border-color: #ff9a76;
+  color: #120d0a;
+  box-shadow:
+    0 4px 0 #8a2308,
+    0 8px 20px rgba(255, 79, 31, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.retro-btn-primary:hover {
+  border-color: var(--ceramic-bright);
+  color: #0d0a08;
+  box-shadow:
+    0 6px 0 #8a2308,
+    0 0 26px var(--arc-orange-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.retro-btn-primary:active {
+  box-shadow: 0 1px 0 #8a2308;
+}
+
+.retro-btn-ceramic {
+  background: linear-gradient(180deg, var(--ceramic-bright) 0%, #dcd0b6 100%);
+  border-color: #fff8ea;
+  color: #15181d;
+  box-shadow:
+    0 4px 0 #7a705e,
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.retro-btn-ceramic:hover {
+  color: #0c0e11;
+  border-color: var(--arc-orange);
+  box-shadow:
+    0 6px 0 #7a705e,
+    0 0 20px rgba(236, 226, 204, 0.25);
+}
+
+@keyframes pulseLed {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 10px var(--crt-teal);
+  }
+  50% {
+    opacity: 0.45;
+    box-shadow: 0 0 3px var(--crt-teal);
+  }
+}
+
+@keyframes crtReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
